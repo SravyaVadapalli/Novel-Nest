@@ -1,0 +1,79 @@
+/* ===============================
+   RESPONSIVE STYLES
+   =============================== */
+
+/* ---------- Tablets (≤ 768px) ---------- */
+@media (max-width: 768px) {
+
+  /* Navigation */
+  .menu-toggle {
+    display: block;
+    background: none;
+    font-size: 1.6rem;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 12px;
+    gap: 12px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  nav {
+    align-items: flex-start;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 32px 20px;
+  }
+
+  /* ✅ FIXED: Book Details Grid */
+  .book-details-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .description {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Mobile (≤ 480px) ---------- */
+@media (max-width: 480px) {
+
+  /* Typography */
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    white-space: normal;
+    word-break: normal;
+  }
+
+  /* Hero */
+  .hero h2 {
+    font-size: 1.4rem;
+  }
+
+  /* Books Grid */
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Book Card */
+  .book-card {
+    text-align: center;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+  }
+}

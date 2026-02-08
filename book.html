@@ -1,0 +1,653 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Details | Novel Nest</title>
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--background-color);
+      transition: background-color 220ms ease;
+    }
+
+    .back-link-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 220ms ease;
+      padding: 8px 0;
+    }
+
+    .back-link:hover {
+      gap: 12px;
+      color: var(--primary-dark);
+    }
+
+    /* Book Hero Section */
+    .book-hero {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(196, 181, 253, 0.04));
+      padding: 60px 24px;
+      margin-bottom: 0;
+    }
+
+    .book-hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Book Cover */
+    .book-cover {
+      position: relative;
+      height: fit-content;
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 25px 70px rgba(45, 27, 78, 0.2);
+      display: block;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      transition: all 300ms ease;
+    }
+
+    .book-cover:hover img {
+      box-shadow: 0 30px 80px rgba(45, 27, 78, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .book-cover-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Book Details */
+    .book-details-content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-top: 12px;
+    }
+
+    .book-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .book-title {
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--text-color);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .book-meta-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 2px solid rgba(167, 139, 250, 0.2);
+    }
+
+    .book-author {
+      font-size: 1.15rem;
+      color: var(--muted-text);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .book-author::before {
+      content: "✍";
+      color: var(--primary-color);
+      font-size: 1.2rem;
+    }
+
+    .book-rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+    }
+
+    .stars {
+      color: #f59e0b;
+      letter-spacing: 3px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .rating-count {
+      color: var(--muted-text);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Book Stats */
+    .book-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 24px;
+      background: rgba(167, 139, 250, 0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--primary-color);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* Description */
+    .book-description {
+      font-size: 1.1rem;
+      line-height: 1.95;
+      color: var(--text-color);
+      text-align: justify;
+      letter-spacing: 0.3px;
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.03) 0%, transparent 100%);
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    /* CTA Buttons */
+    .book-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      color: white;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(139, 92, 246, 0.35);
+      transition: all 220ms ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 45px rgba(139, 92, 246, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-color);
+      padding: 16px 32px;
+      border-radius: 12px;
+      border: 2.5px solid var(--primary-color);
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 220ms ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(167, 139, 250, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(-1px);
+    }
+
+    /* Review Section */
+    .review-section {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(196, 181, 253, 0.04));
+      padding: 28px;
+      border-radius: 14px;
+      border: 2px solid rgba(167, 139, 250, 0.2);
+      margin-top: 16px;
+    }
+
+    .review-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-color);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-title::before {
+      content: "⭐";
+      font-size: 1.4rem;
+    }
+
+    .review-item {
+      padding: 12px 0;
+    }
+
+    .review-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-color);
+      margin-bottom: 10px;
+      font-style: italic;
+      padding-left: 16px;
+      border-left: 3px solid var(--primary-color);
+    }
+
+    .review-author {
+      font-size: 0.95rem;
+      color: var(--muted-text);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Related Section */
+    .related-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 24px;
+      border-top: 3px solid rgba(167, 139, 250, 0.15);
+    }
+
+    .related-title {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--text-color);
+      margin-bottom: 40px;
+      text-align: center;
+      letter-spacing: -0.5px;
+    }
+
+    .related-title::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #a78bfa, #8b5cf6);
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    /* Related Card */
+    .related-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      overflow: hidden;
+      transition: all 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .related-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 60px rgba(45, 27, 78, 0.15);
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+
+    .related-card-image {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 300ms ease;
+    }
+
+    .related-card:hover .related-card-image {
+      transform: scale(1.05);
+    }
+
+    .related-card-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .related-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-color);
+      line-height: 1.4;
+    }
+
+    .related-card-author {
+      font-size: 0.95rem;
+      color: var(--muted-text);
+      font-weight: 500;
+    }
+
+    .related-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .related-badge {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(139, 92, 246, 0.15));
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-view {
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 220ms ease;
+      text-decoration: none;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-view:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(196, 181, 253, 0.05));
+      border-top: 2px solid rgba(167, 139, 250, 0.15);
+      padding: 40px 24px;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .book-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 0;
+      }
+
+      .book-cover {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .book-title {
+        font-size: 2rem;
+      }
+
+      .book-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .book-cta {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .book-meta-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="nav-grid">
+      <a href="index.html" class="logo"><span class="brand">Novel <span class="brand-nest">Nest</span></span></a>
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="books.html" class="active">Books</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Back Link -->
+    <section class="back-link-section">
+      <a href="books.html" class="back-link">← Back to Books</a>
+    </section>
+
+    <!-- Book Hero Section -->
+    <section class="book-hero">
+      <div class="book-hero-inner">
+        <!-- Book Cover -->
+        <div class="book-cover">
+          <img id="bookImage" src="" alt="Book Cover" loading="eager" />
+          <span class="book-cover-badge" id="bookGenreBadge"></span>
+        </div>
+
+        <!-- Book Details -->
+        <div class="book-details-content">
+          <!-- Title -->
+          <div class="book-header">
+            <h1 class="book-title" id="bookTitle"></h1>
+            <div class="book-meta-header">
+              <span class="book-author" id="bookAuthor"></span>
+              <div class="book-rating">
+                <span class="stars" id="bookRating"></span>
+                <span class="rating-count" id="ratingCount"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="book-stats">
+            <div class="stat">
+              <span class="stat-value" id="bookPages"></span>
+              <span class="stat-label">Pages</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="bookYear"></span>
+              <span class="stat-label">Published</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="bookGenre"></span>
+              <span class="stat-label">Genre</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="book-description" id="bookDescription"></p>
+
+          <!-- CTA Buttons -->
+          <div class="book-cta">
+            <button class="btn-primary" onclick="alert('Buy Now feature coming soon!')">Buy Now</button>
+            <button class="btn-secondary" onclick="alert('Read Sample feature coming soon!')">Read Sample</button>
+          </div>
+
+          <!-- Review Section -->
+          <div class="review-section">
+            <h3 class="review-title">Reader's Pick</h3>
+            <div class="review-item">
+              <p class="review-text" id="bookReview"></p>
+              <p class="review-author" id="bookReviewer"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Books Section -->
+    <section class="related-section">
+      <h2 class="related-title">You May Also Like</h2>
+      <div class="related-grid" id="relatedBooksContainer"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>Novel Nest</strong> Book App. All rights reserved.</p>
+      <div class="social" aria-hidden="false">
+        <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.839c-.623.275-1.292.461-1.995.545A3.48 3.48 0 0 0 21.447 4.1c-.69.409-1.455.707-2.268.868A3.48 3.48 0 0 0 12.7 8.01a9.876 9.876 0 0 1-7.17-3.64 3.48 3.48 0 0 0 1.077 4.64c-.568-.018-1.103-.174-1.571-.435v.044c0 1.704 1.215 3.127 2.83 3.453-.295.078-.61.12-.933.12-.227 0-.447-.022-.662-.063.449 1.392 1.752 2.405 3.293 2.433A6.995 6.995 0 0 1 3.5 18.89a9.865 9.865 0 0 0 5.338 1.565c6.404 0 9.912-5.303 9.912-9.912v-.45A7.027 7.027 0 0 0 22 5.839z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5.8a4.2 4.2 0 1 0 .001 8.401A4.2 4.2 0 0 0 12 7.8zM18.8 6.4a1.2 1.2 0 1 0 .001 2.401A1.2 1.2 0 0 0 18.8 6.4z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Books"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6v12a2 2 0 0 0 2 2h12v-2H5V6h14V4H5a2 2 0 0 0-2 2z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/books-data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const params = new URLSearchParams(window.location.search);
+      const bookId = params.get("id") || 1;
+      const book = getBookById(bookId);
+      
+      if (book) {
+        // Set image
+        document.getElementById("bookImage").src = book.image;
+        document.getElementById("bookImage").alt = `Cover of ${book.title}`;
+        
+        // Set title and author
+        document.getElementById("bookTitle").textContent = book.title;
+        document.getElementById("bookAuthor").textContent = `by ${book.author}`;
+        
+        // Set rating
+        const stars = "★".repeat(book.rating) + "☆".repeat(5 - book.rating);
+        document.getElementById("bookRating").textContent = stars;
+        document.getElementById("ratingCount").textContent = `(${book.rating}.0 out of 5)`;
+        
+        // Set stats
+        document.getElementById("bookPages").textContent = book.pages;
+        document.getElementById("bookYear").textContent = book.year;
+        document.getElementById("bookGenre").textContent = book.genre;
+        document.getElementById("bookGenreBadge").textContent = book.genre;
+        
+        // Set description
+        document.getElementById("bookDescription").textContent = book.description;
+        
+        // Set review
+        document.getElementById("bookReview").textContent = `"${book.review}"`;
+        document.getElementById("bookReviewer").textContent = `— ${book.reviewer}`;
+        
+        // Set page title
+        document.title = `${book.title} | Novel Nest`;
+        
+        // Load related books
+        const relatedBooks = getRelatedBooks(bookId, 3);
+        const relatedContainer = document.getElementById("relatedBooksContainer");
+        relatedContainer.innerHTML = relatedBooks.map(b => `
+          <div class="related-card">
+            <img src="${b.image}" alt="Cover of ${b.title}" class="related-card-image" loading="lazy" />
+            <div class="related-card-content">
+              <h3 class="related-card-title">${b.title}</h3>
+              <p class="related-card-author">by ${b.author}</p>
+              <div class="related-card-footer">
+                <span class="related-badge">${b.genre}</span>
+                <a href="book.html?id=${b.id}" class="btn-view">View</a>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      } else {
+        // Fallback if book not found
+        document.querySelector("main").innerHTML = "<p>Book not found</p>";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* ===============================
+   LAYOUT STYLES
+   =============================== */
+
+/* ---------- Header & Navigation ---------- */
+header {
+  background-color: $card-bg;
+  border-bottom: 1px solid $border-color;
+}
+
+nav {
+  @include flex-between;
+  padding: $spacing-md $spacing-lg;
+}
+
+.nav-links {
+  display: flex;
+  gap: $spacing-lg;
+}
+
+/* ---------- Main Wrapper ---------- */
+main {
+  display: grid;
+  gap: 40px;
+  padding: 40px $spacing-lg;
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: $spacing-md;
+}
+
+/* ---------- Search & Filter ---------- */
+.search-filter {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.filters {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+/* ---------- Books Listing ---------- */
+.books-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: $spacing-lg;
+}
+
+/* ---------- Book Card ---------- */
+.book-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+/* ---------- Book Details Page ---------- */
+.book-details {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.book-image img {
+  width: 100%;
+}
+
+/* ---------- Back Link ---------- */
+.back-link {
+  margin-bottom: $spacing-lg;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  display: flex;
+  justify-content: center;
+  padding: $spacing-md;
+}

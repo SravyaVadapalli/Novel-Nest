@@ -1,0 +1,61 @@
+/* ===============================
+   MIXINS
+   =============================== */
+
+/* ---------- Flexbox Center ---------- */
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Flexbox Space Between ---------- */
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- Responsive Media Queries ---------- */
+@mixin respond($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: 480px) {
+      @content;
+    }
+  }
+
+  @if $breakpoint == tablet {
+    @media (max-width: 768px) {
+      @content;
+    }
+  }
+
+  @if $breakpoint == desktop {
+    @media (max-width: 1024px) {
+      @content;
+    }
+  }
+}
+
+/* ---------- Button Style ---------- */
+@mixin button-style($bg-color: $primary-color) {
+  padding: 8px 16px;
+  border-radius: $radius;
+  border: none;
+  background-color: $bg-color;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.9rem;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+/* ---------- Card Style ---------- */
+@mixin card {
+  background-color: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books | Novel Nest Book App</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="nav-grid">
+      <a href="index.html" class="logo"><span class="brand">Novel <span class="brand-nest">Nest</span></span></a>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-toggle" aria-label="Toggle navigation">
+          ☰
+        </button>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="books.html" class="active">Books</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <div class="container">
+      <section id="books" class="books-section">
+        <h2>All Novels</h2>
+
+        <div class="search-row">
+          <input
+            type="text"
+            id="searchInputBooks"
+            placeholder="Search novels..."
+            aria-label="Search novels"
+          />
+
+          <div class="filters">
+            <button data-genre="All" class="active">All</button>
+            <button data-genre="Romance">Romance</button>
+            <button data-genre="Mystery">Mystery</button>
+            <button data-genre="Fantasy">Fantasy</button>
+          </div>
+        </div>
+
+        <div class="books-grid">
+
+        <!-- Book Card -->
+        <article class="book-card">
+          <img src="images/optimized/Echoes of silence.jpg" alt="Cover of Echoes of Silence" loading="lazy" />
+          <div class="book-meta">
+            <h3>Echoes of Silence</h3>
+            <p class="author">R. Mehta</p>
+            <p class="desc">A haunting mystery that explores silence, memory, and the threads that bind us.</p>
+            <div class="meta-row">
+              <span class="badge">Mystery</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <a href="book.html?id=1" class="btn">View Details</a>
+          </div>
+        </article>
+
+        <!-- Book Card -->
+        <article class="book-card">
+          <img src="images/optimized/lost in pages.jpg" alt="Cover of Lost in Pages" loading="lazy" />
+          <div class="book-meta">
+            <h3>Lost in Pages</h3>
+            <p class="author">A. Collins</p>
+            <p class="desc">A charming romance about books, second chances, and finding home in unexpected chapters.</p>
+            <div class="meta-row">
+              <span class="badge">Romance</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <a href="book.html?id=2" class="btn">View Details</a>
+          </div>
+        </article>
+
+        <!-- Book Card -->
+        <article class="book-card">
+          <img src="images/optimized/the final chapter.jpg" alt="Cover of The Final Chapter" loading="lazy" />
+          <div class="book-meta">
+            <h3>The Final Chapter</h3>
+            <p class="author">S. Verma</p>
+            <p class="desc">An epic finale filled with twists, wonder, and a cast of unforgettable characters.</p>
+            <div class="meta-row">
+              <span class="badge">Fantasy</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <a href="book.html?id=3" class="btn">View Details</a>
+          </div>
+        </article>
+
+        <!-- Book Card -->
+        <article class="book-card">
+          <img src="images/optimized/whispers in rain.jpg" alt="Cover of Whispers in Rain" loading="lazy" />
+          <div class="book-meta">
+            <h3>Whispers in Rain</h3>
+            <p class="author">L. Kapoor</p>
+            <p class="desc">A tender story following two strangers who find solace during a stormy season.</p>
+            <div class="meta-row">
+              <span class="badge">Romance</span>
+              <span class="rating">★★★☆☆</span>
+            </div>
+            <a href="book.html?id=4" class="btn">View Details</a>
+          </div>
+        </article>
+
+        <!-- Book Card -->
+        <article class="book-card">
+          <img src="images/optimized/a new dawn.jpg" alt="Cover of A New Dawn" loading="lazy" />
+          <div class="book-meta">
+            <h3>A New Dawn</h3>
+            <p class="author">M. Rao</p>
+            <p class="desc">A hopeful tale of reinvention and the small moments that change a life forever.</p>
+            <div class="meta-row">
+              <span class="badge">Literary</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <a href="book.html?id=5" class="btn">View Details</a>
+          </div>
+        </article>
+
+        <!-- Book Card -->
+        <article class="book-card">
+          <img src="images/optimized/threads of fate.jpg" alt="Cover of Threads of Fate" loading="lazy" />
+          <div class="book-meta">
+            <h3>Threads of Fate</h3>
+            <p class="author">P. Singh</p>
+            <p class="desc">An interwoven narrative spanning generations, secrets, and the ties that bind.</p>
+            <div class="meta-row">
+              <span class="badge">Mystery</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <a href="book.html?id=6" class="btn">View Details</a>
+          </div>
+        </article>
+
+      </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>Novel Nest</strong> Book App. All rights reserved.</p>
+
+      <div class="social" aria-hidden="false">
+        <a href="#" aria-label="Twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.839c-.623.275-1.292.461-1.995.545A3.48 3.48 0 0 0 21.447 4.1c-.69.409-1.455.707-2.268.868A3.48 3.48 0 0 0 12.7 8.01a9.876 9.876 0 0 1-7.17-3.64 3.48 3.48 0 0 0 1.077 4.64c-.568-.018-1.103-.174-1.571-.435v.044c0 1.704 1.215 3.127 2.83 3.453-.295.078-.61.12-.933.12-.227 0-.447-.022-.662-.063.449 1.392 1.752 2.405 3.293 2.433A6.995 6.995 0 0 1 3.5 18.89a9.865 9.865 0 0 0 5.338 1.565c6.404 0 9.912-5.303 9.912-9.912v-.45A7.027 7.027 0 0 0 22 5.839z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5.8a4.2 4.2 0 1 0 .001 8.401A4.2 4.2 0 0 0 12 7.8zM18.8 6.4a1.2 1.2 0 1 0 .001 2.401A1.2 1.2 0 0 0 18.8 6.4z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Books">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6v12a2 2 0 0 0 2 2h12v-2H5V6h14V4H5a2 2 0 0 0-2 2z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
